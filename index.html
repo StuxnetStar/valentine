@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Yas 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e0 0%, #e8d6ff 50%, #d6e5ff 100%);
+      font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Envelope Styles */
+    .envelope-wrapper {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: scale(1.05);
+    }
+
+    .envelope {
+      width: 280px;
+      height: 180px;
+      background: linear-gradient(145deg, #ffb6c1 0%, #ffc1cc 100%);
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin: 0 auto;
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 90px;
+      background: linear-gradient(145deg, #ff9bb3 0%, #ffb6c1 100%);
+      clip-path: polygon(0 0, 50% 70%, 100% 0);
+      border-radius: 10px 10px 0 0;
+    }
+
+    .heart-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 40px;
+      z-index: 10;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    .click-hint {
+      margin-top: 20px;
+      color: #d85a7f;
+      font-size: 16px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* Card Styles */
+    .card {
+      display: none;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .card h1 {
+      color: #e75480;
+      font-size: 28px;
+      margin-bottom: 30px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 40px;
+      font-size: 18px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+
+    .btn-yes {
+      background: linear-gradient(145deg, #ff6b95 0%, #e75480 100%);
+      color: white;
+      box-shadow: 0 5px 20px rgba(231, 84, 128, 0.4);
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(231, 84, 128, 0.5);
+    }
+
+    .btn-no {
+      background: linear-gradient(145deg, #c9c9c9 0%, #a8a8a8 100%);
+      color: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-no:hover {
+      background: linear-gradient(145deg, #b8b8b8 0%, #989898 100%);
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 350px;
+      text-align: center;
+      animation: modalPop 0.3s ease;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal p {
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .modal-btn {
+      padding: 12px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .modal-yes {
+      background: linear-gradient(145deg, #ff6b95 0%, #e75480 100%);
+      color: white;
+    }
+
+    .modal-no {
+      background: #e0e0e0;
+      color: #666;
+    }
+
+    /* Success Screen */
+    .success {
+      display: none;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .success h1 {
+      color: #e75480;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .success p {
+      color: #888;
+      font-size: 18px;
+    }
+
+    .success .hearts {
+      font-size: 60px;
+      margin-bottom: 20px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 15px;
+      height: 15px;
+      top: -20px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+      }
+    }
+
+    /* Final Yes Only */
+    .final-yes {
+      display: none;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      text-align: center;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .final-yes p {
+      color: #555;
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 30px;
+    }
+
+    .btn-big-yes {
+      padding: 20px 60px;
+      font-size: 24px;
+      background: linear-gradient(145deg, #ff6b95 0%, #e75480 100%);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 8px 30px rgba(231, 84, 128, 0.5);
+      animation: pulseBtn 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Envelope -->
+    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+      <div class="envelope">
+        <div class="heart-seal">💌</div>
+      </div>
+      <p class="click-hint">Click to open!</p>
+    </div>
+
+    <!-- Card with question -->
+    <div class="card" id="card">
+      <h1>Will you be my Valentine, Yas? 💕</h1>
+      <div class="buttons">
+        <button class="btn btn-yes" onclick="sayYes()">Yes</button>
+        <button class="btn btn-no" onclick="sayNo()">No</button>
+      </div>
+    </div>
+
+    <!-- Final Yes Only Screen -->
+    <div class="final-yes" id="finalYes">
+      <p>Okay fine, just click Yes 💕</p>
+      <button class="btn-big-yes" onclick="sayYes()">Yes</button>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="success" id="success">
+      <div class="hearts">💕</div>
+      <h1>Congratulations!</h1>
+      <p>Your date with Richie is set 💕</p>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <p id="modalText"></p>
+      <div class="modal-buttons">
+        <button class="modal-btn modal-yes" onclick="closeModal(true)">Yes</button>
+        <button class="modal-btn modal-no" onclick="closeModal(false)">No</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 0;
+
+    // Each step: { message, proceedOn: 'yes' | 'no' | 'either' }
+    const steps = [
+      { message: "Are you sure?", proceedOn: "yes" },                                          // B
+      { message: "Are you really sure?", proceedOn: "yes" },                                   // C
+      { message: "So you DON'T want to be my Valentine?", proceedOn: "yes" },                  // D
+      { message: "But you DON'T NOT want to be my Valentine?", proceedOn: "no" },              // E
+      { message: "Are you sure you DON'T NOT want to NOT be my Valentine?", proceedOn: "yes" }, // F
+      { message: "Click No if you DON'T NOT want to refuse to NOT be my Valentine", proceedOn: "no" }, // G
+      { message: "DON'T NOT click Yes unless you DON'T want to NOT be my Valentine... or do you?", proceedOn: "either" } // H
+    ];
+
+    function openEnvelope() {
+      document.getElementById('envelope').style.display = 'none';
+      document.getElementById('card').style.display = 'block';
+    }
+
+    function sayYes() {
+      document.getElementById('card').style.display = 'none';
+      document.getElementById('finalYes').style.display = 'none';
+      document.getElementById('modal').style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+      createConfetti();
+    }
+
+    function showFinalYes() {
+      document.getElementById('card').style.display = 'none';
+      document.getElementById('modal').style.display = 'none';
+      document.getElementById('finalYes').style.display = 'block';
+    }
+
+    function nextStep() {
+      if (currentStep < steps.length) {
+        document.getElementById('modalText').textContent = steps[currentStep].message;
+        document.getElementById('modal').style.display = 'flex';
+        currentStep++;
+      } else {
+        showFinalYes();
+      }
+    }
+
+    // Initial No button on card (A -> B)
+    function sayNo() {
+      nextStep();
+    }
+
+    function resetToStart() {
+      currentStep = 0;
+      document.getElementById('modal').style.display = 'none';
+      document.getElementById('finalYes').style.display = 'none';
+      document.getElementById('card').style.display = 'block';
+    }
+
+    function closeModal(isYes) {
+      document.getElementById('modal').style.display = 'none';
+
+      const step = steps[currentStep - 1];
+
+      if (step.proceedOn === "either") {
+        // Either button proceeds to final
+        showFinalYes();
+      } else if ((step.proceedOn === "yes" && isYes) || (step.proceedOn === "no" && !isYes)) {
+        // Clicked the "proceed" button - continue the joke
+        nextStep();
+      } else {
+        // Clicked the "wrong" button - loop back to A
+        resetToStart();
+      }
+    }
+
+    function createConfetti() {
+      const colors = ['#ff6b95', '#ffb6c1', '#e8d6ff', '#ffd6e0', '#ff69b4', '#dda0dd'];
+      const shapes = ['❤️', '💕', '💖', '✨', '💗', '💓'];
+
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+          confetti.style.left = Math.random() * 100 + 'vw';
+          confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+          confetti.style.fontSize = (Math.random() * 15 + 10) + 'px';
+          document.body.appendChild(confetti);
+
+          setTimeout(() => confetti.remove(), 4000);
+        }, i * 100);
+      }
+    }
+  </script>
+</body>
+</html>
